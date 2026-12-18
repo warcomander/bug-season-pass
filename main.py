@@ -33,6 +33,9 @@ def check_line(line: str) -> str:
         raise ValueError("entry must not be only white space")
     if line.count(".") != 1 or not line.endswith("."):
         raise ValueError("entry must be exactly one sentence")
+    for anchor in ("Day three", "five-minute task", "season pass"):
+        if anchor not in line:
+            raise ValueError(f"entry must keep its {anchor!r} beat")
     return line
 
 
